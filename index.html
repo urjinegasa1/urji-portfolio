@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urji Negasa — Data Science &amp; Software Engineering</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --bg:#0B1220;
+    --bg-panel:#111B2E;
+    --bg-panel-2:#16233A;
+    --line: rgba(237,239,245,0.09);
+    --line-strong: rgba(237,239,245,0.16);
+    --text:#EDEFF5;
+    --muted:#8B94A8;
+    --teal:#3FBFAE;
+    --teal-soft: rgba(63,191,174,0.14);
+    --amber:#E8A33D;
+    --amber-soft: rgba(232,163,61,0.14);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; background:var(--bg);}
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit; text-decoration:none;}
+  ::selection{ background:var(--teal-soft); color:var(--text); }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- NAV ---------- */
+  nav.topnav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,18,32,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topnav-inner{
+    max-width:1180px; margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:600; letter-spacing:0.01em; }
+  .brand-node{
+    width:30px; height:30px; border-radius:50%;
+    border:1.5px solid var(--teal);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-size:11px; color:var(--teal);
+    box-shadow: 0 0 0 4px var(--teal-soft);
+  }
+  .navlinks{ display:flex; gap:28px; font-size:13.5px; color:var(--muted); font-family:var(--font-mono); }
+  .navlinks a{ position:relative; padding:4px 0; transition:color .2s ease; }
+  .navlinks a:hover{ color:var(--text); }
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:-2px; width:0%; height:1px; background:var(--teal);
+    transition:width .25s ease;
+  }
+  .navlinks a:hover::after{ width:100%; }
+  .navcta{
+    font-family:var(--font-mono); font-size:12.5px; color:var(--bg); background:var(--teal);
+    padding:8px 14px; border-radius:3px; white-space:nowrap; font-weight:500;
+    transition:opacity .2s ease;
+  }
+  .navcta:hover{ opacity:.85; }
+  .navlinks-mobile{ display:none; }
+  @media (max-width:820px){
+    .navlinks{ display:none; }
+  }
+
+  /* ---------- SPINE (desktop signature element) ---------- */
+  .spine{
+    position:fixed; left:26px; top:0; bottom:0; width:40px; z-index:5;
+    display:flex; align-items:center; pointer-events:none;
+  }
+  .spine-track{
+    position:relative; width:1px; height:78%; margin:0 auto;
+    background:linear-gradient(180deg, transparent 0%, var(--teal) 8%, var(--line-strong) 50%, var(--amber) 92%, transparent 100%);
+    opacity:0.55;
+  }
+  .spine-pulse{
+    position:absolute; left:50%; transform:translateX(-50%);
+    width:5px; height:5px; border-radius:50%; background:var(--teal);
+    box-shadow:0 0 8px 2px var(--teal-soft);
+    animation: flow 7s linear infinite;
+  }
+  .spine-pulse.p2{ animation-delay:2.3s; background:var(--amber); box-shadow:0 0 8px 2px var(--amber-soft); }
+  .spine-pulse.p3{ animation-delay:4.6s; }
+  @keyframes flow{
+    0%{ top:0%; opacity:0; }
+    8%{ opacity:1; }
+    92%{ opacity:1; }
+    100%{ top:100%; opacity:0; }
+  }
+  .spine-label{
+    position:absolute; left:16px; transform:translateY(-50%);
+    font-family:var(--font-mono); font-size:10px; letter-spacing:0.14em; color:var(--muted);
+    white-space:nowrap;
+  }
+  @media (max-width:1080px){ .spine{ display:none; } }
+
+  main{ margin-left:0; }
+  @media (min-width:1081px){ main{ margin-left:70px; } .topnav-inner{ padding-left:98px; } }
+
+  section{ padding:96px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; color:var(--teal);
+    text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{ content:""; width:20px; height:1px; background:var(--teal); display:inline-block; }
+
+  h2.section-title{
+    font-family:var(--font-display); font-weight:600; font-size:clamp(26px,3.4vw,36px);
+    letter-spacing:-0.01em; margin-bottom:44px;
+  }
+
+  /* ---------- HERO ---------- */
+  #hero{ padding-top:88px; padding-bottom:80px; }
+  .hero-eyebrow{
+    font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.16em; color:var(--muted);
+    text-transform:uppercase; margin-bottom:22px;
+  }
+  .hero-eyebrow span{ color:var(--teal); }
+  h1.hero-name{
+    font-family:var(--font-display); font-weight:700; letter-spacing:-0.02em;
+    font-size:clamp(44px, 7.6vw, 92px); line-height:0.98; margin-bottom:22px;
+  }
+  h1.hero-name .accent{ color:var(--teal); }
+  .hero-sub{
+    font-size:clamp(16px,2vw,19px); color:var(--muted); max-width:640px; margin-bottom:38px; font-weight:400;
+  }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:72px; }
+  .btn{
+    font-family:var(--font-mono); font-size:13px; padding:12px 20px; border-radius:3px;
+    display:inline-flex; align-items:center; gap:8px; transition:all .2s ease; border:1px solid transparent;
+  }
+  .btn-primary{ background:var(--teal); color:var(--bg); font-weight:500; }
+  .btn-primary:hover{ background:#57cdbd; }
+  .btn-ghost{ border-color:var(--line-strong); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--teal); color:var(--teal); }
+
+  /* hero pipeline diagram */
+  .pipeline{
+    display:flex; align-items:flex-start; gap:0; overflow-x:auto; padding-bottom:6px;
+  }
+  .pnode{ flex:1 0 150px; min-width:150px; text-align:left; position:relative; }
+  .pnode-dot{
+    width:12px; height:12px; border-radius:50%; background:var(--bg-panel);
+    border:2px solid var(--teal); margin-bottom:14px; position:relative; z-index:2;
+  }
+  .pnode-title{ font-family:var(--font-mono); font-size:12px; letter-spacing:0.1em; color:var(--text); margin-bottom:6px; }
+  .pnode-desc{ font-size:12.5px; color:var(--muted); line-height:1.5; max-width:180px; }
+  .ptrack{
+    flex:1 0 40px; height:12px; position:relative; margin:0 -2px;
+    display:flex; align-items:center;
+  }
+  .ptrack-line{ width:100%; height:1px; background:var(--line-strong); position:relative; overflow:hidden; }
+  .ptrack-line::after{
+    content:""; position:absolute; top:0; left:-40%; width:40%; height:100%;
+    background:linear-gradient(90deg, transparent, var(--teal), transparent);
+    animation: slide 3.4s ease-in-out infinite;
+  }
+  .ptrack:nth-of-type(4) .ptrack-line::after{ animation-delay:0.5s; }
+  .ptrack:nth-of-type(6) .ptrack-line::after{ animation-delay:1s; }
+  .ptrack:nth-of-type(8) .ptrack-line::after{ animation-delay:1.5s; }
+  @keyframes slide{ 0%{ left:-40%; } 100%{ left:100%; } }
+  @media (max-width:720px){
+    .pipeline{ flex-direction:column; gap:18px; }
+    .ptrack{ display:none; }
+    .pnode{ padding-left:16px; border-left:1px solid var(--line-strong); }
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:64px; align-items:start; }
+  .about-text p{ color:var(--muted); font-size:15.5px; margin-bottom:16px; max-width:560px; }
+  .about-text strong{ color:var(--text); font-weight:600; }
+  .stat-list{ display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line); }
+  .stat-row{
+    display:flex; justify-content:space-between; align-items:baseline; padding:18px 0; border-bottom:1px solid var(--line);
+  }
+  .stat-num{ font-family:var(--font-display); font-size:26px; font-weight:600; color:var(--teal); }
+  .stat-label{ font-family:var(--font-mono); font-size:12px; color:var(--muted); letter-spacing:0.05em; text-align:right; }
+  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; gap:40px; } }
+
+  /* ---------- EXPERIENCE (ledger) ---------- */
+  .ledger{ border-top:1px solid var(--line); }
+  .ledger-row{
+    display:grid; grid-template-columns:190px 110px 1fr; gap:24px;
+    padding:24px 0; border-bottom:1px solid var(--line);
+    transition:background .2s ease;
+  }
+  .ledger-row:hover{ background:var(--bg-panel); }
+  .ledger-date{ font-family:var(--font-mono); font-size:12.5px; color:var(--teal); white-space:nowrap; padding-top:2px; }
+  .ledger-tag{
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.08em; color:var(--amber);
+    border:1px solid var(--amber-soft); background:var(--amber-soft); border-radius:3px;
+    padding:3px 8px; height:fit-content; text-transform:uppercase; text-align:center;
+  }
+  .ledger-role{ font-family:var(--font-display); font-size:17px; font-weight:600; margin-bottom:4px; }
+  .ledger-company{ font-size:13.5px; color:var(--muted); margin-bottom:8px; }
+  .ledger-desc{ font-size:13.5px; color:var(--muted); max-width:520px; }
+  @media (max-width:720px){
+    .ledger-row{ grid-template-columns:1fr; gap:8px; }
+    .ledger-tag{ width:fit-content; }
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); }
+  .proj-card{ background:var(--bg); padding:32px; display:flex; flex-direction:column; gap:14px; transition:background .25s ease; }
+  .proj-card:hover{ background:var(--bg-panel); }
+  .proj-badge{
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase;
+    width:fit-content; padding:3px 9px; border-radius:3px;
+  }
+  .badge-model{ color:var(--teal); background:var(--teal-soft); border:1px solid var(--teal-soft); }
+  .badge-system{ color:var(--amber); background:var(--amber-soft); border:1px solid var(--amber-soft); }
+  .proj-title{ font-family:var(--font-display); font-weight:600; font-size:19px; }
+  .proj-desc{ font-size:13.5px; color:var(--muted); flex-grow:1; }
+  .proj-tech{ display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  .proj-tech span{ font-family:var(--font-mono); font-size:11px; color:var(--muted); border:1px solid var(--line-strong); padding:3px 8px; border-radius:3px; }
+  @media (max-width:720px){ .proj-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- SKILLS ---------- */
+  .skill-cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .skill-col{ background:var(--bg); padding:28px; }
+  .skill-col-head{ font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.1em; color:var(--muted); text-transform:uppercase; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+  .skill-col-head b{ color:var(--teal); display:block; font-size:12.5px; margin-bottom:3px; }
+  .skill-chip-list{ display:flex; flex-direction:column; gap:10px; }
+  .skill-chip{ font-size:14px; color:var(--text); display:flex; align-items:center; gap:10px; }
+  .skill-chip::before{ content:""; width:4px; height:4px; background:var(--teal); border-radius:50%; flex-shrink:0; }
+  @media (max-width:820px){ .skill-cols{ grid-template-columns:1fr; } }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-row{ display:flex; justify-content:space-between; gap:20px; padding:22px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .edu-row:first-of-type{ border-top:1px solid var(--line); }
+  .edu-degree{ font-family:var(--font-display); font-weight:600; font-size:17px; margin-bottom:4px; }
+  .edu-school{ font-size:13.5px; color:var(--muted); }
+  .edu-date{ font-family:var(--font-mono); font-size:12.5px; color:var(--amber); white-space:nowrap; }
+
+  /* ---------- CONTACT / OUTPUT ---------- */
+  #contact{ text-align:left; }
+  .output-node{
+    display:inline-flex; align-items:center; gap:10px; font-family:var(--font-mono); font-size:12px;
+    color:var(--amber); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:22px;
+  }
+  .output-node::before{ content:""; width:20px; height:1px; background:var(--amber); }
+  h2.contact-title{ font-family:var(--font-display); font-weight:600; font-size:clamp(28px,4.4vw,46px); letter-spacing:-0.01em; max-width:680px; margin-bottom:34px; }
+  .contact-title .accent{ color:var(--teal); }
+  .contact-grid{ display:flex; flex-wrap:wrap; gap:14px; margin-bottom:56px; }
+  .contact-card{
+    display:flex; align-items:center; gap:12px; border:1px solid var(--line-strong); border-radius:4px;
+    padding:14px 18px; font-size:14px; transition:border-color .2s ease, background .2s ease;
+  }
+  .contact-card:hover{ border-color:var(--teal); background:var(--bg-panel); }
+  .contact-card .ic{ color:var(--teal); flex-shrink:0; }
+  .contact-card .cmeta{ display:flex; flex-direction:column; }
+  .contact-card .clabel{ font-family:var(--font-mono); font-size:10px; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; }
+
+  footer{ padding:32px 0; }
+  .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .footer-mono{ font-family:var(--font-mono); font-size:11.5px; color:var(--muted); }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="brand-node">UN</span> Urji Negasa</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </div>
+    <a class="navcta" href="mailto:urjinegasa1132@gmail.com">Say hello →</a>
+  </div>
+</nav>
+
+<aside class="spine">
+  <div class="spine-track">
+    <span class="spine-pulse p1"></span>
+    <span class="spine-pulse p2"></span>
+    <span class="spine-pulse p3"></span>
+    <span class="spine-label" style="top:4%;">INGEST</span>
+    <span class="spine-label" style="top:34%;">TRANSFORM</span>
+    <span class="spine-label" style="top:56%;">MODEL</span>
+    <span class="spine-label" style="top:78%;">SERVE</span>
+    <span class="spine-label" style="top:97%;">OUTPUT</span>
+  </div>
+</aside>
+
+<main>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-eyebrow">Addis Ababa, Ethiopia <span>·</span> MSc Data Science <span>·</span> Software Engineer</div>
+    <h1 class="hero-name">Urji<br>Neg<span class="accent">a</span>sa</h1>
+    <p class="hero-sub">I build the pipelines that turn raw banking, health, and retail data into systems people actually run on — from ingestion and modeling to the interface someone clicks every day.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">View projects →</a>
+      <a class="btn btn-ghost" href="mailto:urjinegasa1132@gmail.com">urjinegasa1132@gmail.com</a>
+    </div>
+
+    <div class="pipeline">
+      <div class="pnode">
+        <div class="pnode-dot"></div>
+        <div class="pnode-title">01 · INGEST</div>
+        <div class="pnode-desc">ATM logs, card transactions, patient &amp; sales records</div>
+      </div>
+      <div class="ptrack"><div class="ptrack-line"></div></div>
+      <div class="pnode">
+        <div class="pnode-dot"></div>
+        <div class="pnode-title">02 · TRANSFORM</div>
+        <div class="pnode-desc">Cleaning, feature engineering, schema &amp; ER design</div>
+      </div>
+      <div class="ptrack"><div class="ptrack-line"></div></div>
+      <div class="pnode">
+        <div class="pnode-dot"></div>
+        <div class="pnode-title">03 · MODEL</div>
+        <div class="pnode-desc">Isolation Forest, SVM, regression, classification</div>
+      </div>
+      <div class="ptrack"><div class="ptrack-line"></div></div>
+      <div class="pnode">
+        <div class="pnode-dot"></div>
+        <div class="pnode-title">04 · SERVE</div>
+        <div class="pnode-desc">React, Django, dashboards, role-based access</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <div class="eyebrow">About</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p><strong>I'm a Data Science master's student</strong> at Addis Ababa Science and Technology University with a background in Software Engineering. My work sits at the intersection of the two: I design data engineering pipelines for the health sector, and I build the machine learning and full-stack systems that sit on top of them.</p>
+        <p>Day to day, I operate card banking and ATM systems at Cooperative Bank of Oromia — which means I understand transactional data at the source, not just in a notebook. That operational grounding shapes how I build: systems meant to be run, monitored, and trusted, not just demoed.</p>
+        <p>Outside of banking, I've shipped full pharmacy management platforms, a two-stage fraud detection system for mobile money, and retail demand-forecasting tools — usually solo, end to end.</p>
+      </div>
+      <div class="stat-list">
+        <div class="stat-row"><span class="stat-num">4</span><span class="stat-label">Roles in card &amp; ATM<br>banking operations</span></div>
+        <div class="stat-row"><span class="stat-num">17</span><span class="stat-label">Modules shipped in one<br>pharmacy management system</span></div>
+        <div class="stat-row"><span class="stat-num">2</span><span class="stat-label">Model stages in the fraud<br>detection pipeline</span></div>
+        <div class="stat-row"><span class="stat-num">6+</span><span class="stat-label">Languages across the<br>stack — Python to SQL</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="reveal">
+    <div class="eyebrow">Experience</div>
+    <h2 class="section-title">Cooperative Bank of Oromia</h2>
+    <div class="ledger">
+
+      <div class="ledger-row">
+        <div class="ledger-date">08 / 05 / 2026 — Present</div>
+        <div class="ledger-tag">ATM Ops</div>
+        <div>
+          <div class="ledger-role">ATM Operations &amp; Support Officer</div>
+          <div class="ledger-company">Cooperative Bank of Oromia — Addis Ababa, Ethiopia</div>
+          <div class="ledger-desc">Monitoring ATM uptime, transaction flow, and system logs across the network.</div>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-date">04 / 07 / 2026 — 08 / 04 / 2026</div>
+        <div class="ledger-tag">Card Ops</div>
+        <div>
+          <div class="ledger-role">Card Banking Officer</div>
+          <div class="ledger-company">Cooperative Bank of Oromia — Addis Ababa, Ethiopia</div>
+          <div class="ledger-desc">Card banking operations spanning MasterCard and local card integration.</div>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-date">11 / 08 / 2023 — 04 / 06 / 2026</div>
+        <div class="ledger-tag">Card Ops</div>
+        <div>
+          <div class="ledger-role">Associate Card Banking Officer</div>
+          <div class="ledger-company">Cooperative Bank of Oromia — Addis Ababa, Ethiopia</div>
+          <div class="ledger-desc">Card banking operations, MasterCard and local card integration.</div>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-date">11 / 01 / 2023 — 11 / 07 / 2023</div>
+        <div class="ledger-tag">Service</div>
+        <div>
+          <div class="ledger-role">Customer Service Officer</div>
+          <div class="ledger-company">Cooperative Bank of Oromia — Addis Ababa, Ethiopia</div>
+          <div class="ledger-desc">Front-line customer service and account support.</div>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-date">10 / 24 / 2022 — 10 / 31 / 2023</div>
+        <div class="ledger-tag">Trainee</div>
+        <div>
+          <div class="ledger-role">Graduate Trainee</div>
+          <div class="ledger-company">Cooperative Bank of Oromia — Addis Ababa, Ethiopia</div>
+          <div class="ledger-desc">Rotational entry program across core banking functions.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <div class="eyebrow">Projects</div>
+    <h2 class="section-title">Things I've built end to end</h2>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <span class="proj-badge badge-system">System · Serve</span>
+        <div class="proj-title">Pharmacy Management System</div>
+        <div class="proj-desc">A full-featured pharmacy platform covering inventory, sales, prescriptions, and reporting, with role-based access for Owner, Pharmacist, and Cashier — backed by row-level security and database triggers.</div>
+        <div class="proj-tech"><span>React Native</span><span>TypeScript</span><span>Supabase</span><span>Postgres RLS</span></div>
+      </div>
+
+      <div class="proj-card">
+        <span class="proj-badge badge-model">Model · ML</span>
+        <div class="proj-title">Fraud Detection System</div>
+        <div class="proj-desc">A two-stage fraud detection pipeline for mobile money transactions: Isolation Forest for unsupervised anomaly detection, followed by an SVM classifier for supervised fraud verification.</div>
+        <div class="proj-tech"><span>Python</span><span>Isolation Forest</span><span>SVM</span><span>scikit-learn</span></div>
+      </div>
+
+      <div class="proj-card">
+        <span class="proj-badge badge-model">Model · Forecasting</span>
+        <div class="proj-title">Enjera Demand Predictor</div>
+        <div class="proj-desc">A demand-forecasting tool predicting daily Enjera consumption for restaurants, built on data engineering fundamentals and a linear regression model.</div>
+        <div class="proj-tech"><span>Python</span><span>Linear Regression</span><span>Data Engineering</span></div>
+      </div>
+
+      <div class="proj-card">
+        <span class="proj-badge badge-system">System · Pipeline</span>
+        <div class="proj-title">Card Flow Management System</div>
+        <div class="proj-desc">A card management tool built around a complete ER pipeline, applying core data engineering principles to model and move card transaction data reliably.</div>
+        <div class="proj-tech"><span>SQL</span><span>ER Modeling</span><span>Data Pipelines</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <div class="eyebrow">Skills</div>
+    <h2 class="section-title">The stack, staged like a pipeline</h2>
+    <div class="skill-cols">
+      <div class="skill-col">
+        <div class="skill-col-head"><b>01 — Ingest &amp; Store</b>Where the data lands</div>
+        <div class="skill-chip-list">
+          <div class="skill-chip">SQL</div>
+          <div class="skill-chip">Apache Kafka</div>
+          <div class="skill-chip">AWS S3</div>
+          <div class="skill-chip">AWS RDS</div>
+        </div>
+      </div>
+      <div class="skill-col">
+        <div class="skill-col-head"><b>02 — Process &amp; Model</b>Where the logic lives</div>
+        <div class="skill-chip-list">
+          <div class="skill-chip">Python</div>
+          <div class="skill-chip">Go</div>
+          <div class="skill-chip">Java</div>
+          <div class="skill-chip">JavaScript / TypeScript</div>
+        </div>
+      </div>
+      <div class="skill-col">
+        <div class="skill-col-head"><b>03 — Serve &amp; Operate</b>Where it reaches people</div>
+        <div class="skill-chip-list">
+          <div class="skill-chip">React</div>
+          <div class="skill-chip">Django</div>
+          <div class="skill-chip">Docker &amp; Kubernetes</div>
+          <div class="skill-chip">AWS EC2 / Lambda</div>
+          <div class="skill-chip">Terraform &amp; GitHub Actions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="reveal">
+    <div class="eyebrow">Education</div>
+    <h2 class="section-title">Foundations</h2>
+    <div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-degree">MSc in Data Science</div>
+          <div class="edu-school">Addis Ababa Science and Technology University</div>
+        </div>
+        <div class="edu-date">Present</div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-degree">B.S. in Software Engineering</div>
+          <div class="edu-school">Haramaya University — Harar, Ethiopia</div>
+        </div>
+        <div class="edu-date">June 2022</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="output-node">Output</div>
+    <h2 class="contact-title">Building something in data, banking, or health? <span class="accent">Let's talk.</span></h2>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:urjinegasa1132@gmail.com">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span class="cmeta"><span class="clabel">Email</span>urjinegasa1132@gmail.com</span>
+      </a>
+      <a class="contact-card" href="tel:+251913906823">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3c1 3 1.5 5 3 7-1 1-2 1-2 2 1.5 3 4.5 6 7.5 7.5 1-0-1-2 2-2 2 1.5 4 2 7 3v0c0 2-2 4-4 4C11.5 20.5 3.5 12.5 2 6c0-2 2-4 4-4z"/></svg>
+        <span class="cmeta"><span class="clabel">Phone</span>+251 91 390 6823</span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/urjinegasa1132/" target="_blank" rel="noopener">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7.5" y1="10" x2="7.5" y2="17"/><circle cx="7.5" cy="6.7" r="0.9" fill="currentColor" stroke="none"/><path d="M11.5 17v-4.5c0-1.5 1-2.5 2.5-2.5s2.5 1 2.5 2.5V17"/></svg>
+        <span class="cmeta"><span class="clabel">LinkedIn</span>in/urjinegasa1132</span>
+      </a>
+      <a class="contact-card" href="https://github.com/urjinegasa1" target="_blank" rel="noopener">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 8 5 12 9 16"/><polyline points="15 8 19 12 15 16"/></svg>
+        <span class="cmeta"><span class="clabel">GitHub</span>github.com/urjinegasa1</span>
+      </a>
+      <div class="contact-card">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.4 7-12a7 7 0 10-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="9" r="2.3"/></svg>
+        <span class="cmeta"><span class="clabel">Location</span>Addis Ababa, Ethiopia</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span class="footer-mono">© 2026 Urji Negasa</span>
+    <span class="footer-mono">compiled in Addis Ababa · pipeline status: running</span>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
